@@ -1,38 +1,28 @@
 # Pedro Oliveira e Silva
 
-**Backend Engineer · Java · Kotlin · Spring Boot · AWS**
+**Senior Backend Engineer · Distributed Systems & Applied AI**<br>
+Brazil (UTC−3) · [Connect on LinkedIn](https://www.linkedin.com/in/pedro-osilva/)
 
-Valido integrações entre APIs, ERPs e gateways de pagamento. Trabalho com testes reproduzíveis e documento o que acontece quando uma dependência falha, atrasa ou reenvia uma notificação.
+I build REST APIs and distributed services in **Java and Kotlin** using **Spring Boot**. My experience spans telecom systems, deployment automation, and containerized applications on **AWS (Amazon ECS)**. I also evaluate local language models for incident triage.
 
-I validate integrations across APIs, ERPs, and payment gateways. I use reproducible tests and document what happens when a dependency fails, times out, or delivers the same notification again.
+## Selected projects
 
-## Projetos em destaque / Selected projects
+### [Incident Triage & Evals Lab](https://github.com/PedroOliveira15/incident-triage-evals-lab)
 
-### 1. Pix no Mercado Pago / Mercado Pago Pix
+I used Spring AI and Ollama to compare two local LLMs with a keyword baseline. On 40 synthetic incidents, **Qwen3 4B matched 39 expected decisions** and the baseline matched 24. In [the one case it missed](https://github.com/PedroOliveira15/incident-triage-evals-lab/blob/main/docs/evaluation.md#inspect-the-disagreements), the model chose a database runbook when two conflicting alerts called for human review.
 
-- **PT:** Pix confirmado no sandbox oficial. Após um rollback simulado, a retentativa e os reenvios locais mantiveram uma única baixa no PostgreSQL.
-- **EN:** Pix payment confirmed in the official sandbox. A simulated rollback, retry, and local notification replays resulted in a single payment posting in PostgreSQL.
+### [Tenant Payment Webhook Lab](https://github.com/PedroOliveira15/tenant-payment-webhook-lab)
 
-[Repositório / Repository](https://github.com/PedroOliveira15/pix-webhook-demo) · [Evidência do sandbox](https://github.com/PedroOliveira15/pix-webhook-demo/blob/main/docs/mercado-pago-sandbox.md) · [English case study](https://github.com/PedroOliveira15/pix-webhook-demo/blob/main/docs/case-study-en.md)
+I built an idempotent webhook handler with per-tenant HMAC verification. In [PostgreSQL tests with Testcontainers](https://github.com/PedroOliveira15/tenant-payment-webhook-lab/blob/main/src/test/java/br/dev/pedro/tenantpayments/WebhookIntegrationTest.java), **six concurrent deliveries produced one receipt and one benefit activation**. Two tenants could reuse the same event ID independently.
 
-### 2. Consulta de cobertura / ERP Coverage Lab
+### [Pix Webhook Demo](https://github.com/PedroOliveira15/pix-webhook-demo)
 
-- **PT:** A API distingue endereço coberto, fora da cobertura e indisponibilidade do ERP simulado. Seis testes de integração cobrem também timeout, resposta incompleta e entrada inválida.
-- **EN:** The API distinguishes covered addresses, out-of-coverage addresses, and simulated ERP failures. Six integration tests also cover timeouts, incomplete responses, and invalid input.
+Mercado Pago’s official sandbox confirmed a Pix instant payment, but a simulated rollback left the order pending. A retry marked it paid. After three local webhook replays, PostgreSQL still contained **one payment posting**. [Read the case study](https://github.com/PedroOliveira15/pix-webhook-demo/blob/main/docs/case-study-en.md).
 
-[Repositório / Repository](https://github.com/PedroOliveira15/erp-coverage-lab) · [Respostas HTTP / Captured HTTP responses](https://github.com/PedroOliveira15/erp-coverage-lab/blob/main/docs/http-responses.json)
+### [ERP Coverage Lab](https://github.com/PedroOliveira15/erp-coverage-lab)
 
-### 3. Tenant Payment Webhook Lab
+I built a telecom coverage API that returns `covered: false` only when the simulated ERP confirms an address is outside the service area. An outage, timeout, or incomplete response yields **HTTP 503**. [Explore the six integration tests](https://github.com/PedroOliveira15/erp-coverage-lab/blob/main/src/test/java/com/pedrooliveira/coverage/CoverageIntegrationTest.java).
 
-- **PT:** Protótipo de SaaS que isola dados por empresa e processa eventos sintéticos assinados. Testes concorrentes verificam que o benefício é liberado uma única vez.
-- **EN:** SaaS prototype that isolates data by tenant and processes signed synthetic events. Concurrent tests verify that each benefit is activated only once.
+---
 
-[Repositório / Repository](https://github.com/PedroOliveira15/tenant-payment-webhook-lab) · [Evidência / Test evidence](https://github.com/PedroOliveira15/tenant-payment-webhook-lab#evid%C3%AAncia)
-
-## Disponibilidade / Availability
-
-Freelance por entrega e colaboração assíncrona fora das 9h às 18h de Brasília, sem plantão.
-
-Project-based freelance work and asynchronous collaboration outside 9 a.m.–6 p.m. Brasília time (UTC−3), with no on-call duties.
-
-[LinkedIn](https://www.linkedin.com/in/pedro-osilva/)
+**Freelance projects** · I work asynchronously outside 09:00–18:00 Brasília time (UTC−3), with no on-call shifts.
