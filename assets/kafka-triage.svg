@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="452" viewBox="0 0 1080 452" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Kafka enrichment and read-only incident triage</title>
+  <desc id="desc">A Kotlin worker consumes Kafka readings and enriches them over HTTP. A publisher sends events from a PostgreSQL outbox to Kafka. Prometheus collects metrics independently. A Java policy sends only recent, isolated symptoms to Spring AI and a local Qwen3 model. Other windows bypass the model. An operator reviews every decision.</desc>
+  <rect x="1" y="1" width="1078" height="450" rx="20" fill="#f6f9fd" stroke="#cfdae8" stroke-width="2"/>
+  <path d="M2 199h1076v232q0 19-19 19H21q-19 0-19-19Z" fill="#f0faf7"/>
+  <path d="M2 199h1076" stroke="#d5e2e8" stroke-width="1.5"/>
+  <!-- Processing path -->
+  <rect x="32" y="26" width="7" height="18" rx="3" fill="#1e54b6"/>
+  <text x="50" y="42" font-size="18" font-weight="700" letter-spacing="1.1" fill="#1e54b6">EVENT PROCESSING</text>
+  <text x="1048" y="42" text-anchor="end" font-size="18" fill="#405873">Spring Boot  ·  Up to 16 events per batch</text>
+  <g transform="translate(32 64)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#b8cde9" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#1e54b6" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h8m4 0h6M3 12h3m4 0h11M3 19h12m4 0h2"/><circle cx="13" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="17" cy="19" r="2"/></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">Kafka</text>
+    <text x="16" y="76" font-size="18" fill="#405873">Network readings</text>
+  </g>
+  <g transform="translate(295 64)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#b8cde9" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#1e54b6" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="m7.5 6-6 6 6 6m9-12 6 6-6 6M14 3l-4 18"/></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">Kotlin worker</text>
+    <text x="16" y="76" font-size="18" fill="#405873">HTTP enrichment</text>
+  </g>
+  <g transform="translate(558 64)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#b8cde9" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#1e54b6" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3.3"/><path d="M3 5v14c0 4.4 18 4.4 18 0V5M3 12c0 4.4 18 4.4 18 0"/></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">PostgreSQL</text>
+    <text x="16" y="76" font-size="18" fill="#405873">Reading + outbox</text>
+  </g>
+  <g transform="translate(821 64)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#b8cde9" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#1e54b6" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h10M2 9h7M2 15h7M2 20h10M11 12h11m-5-5 5 5-5 5"/></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">Outbox relay</text>
+    <text x="16" y="76" font-size="18" fill="#405873">Publishes to Kafka</text>
+  </g>
+  <path transform="translate(262 114)" d="M1 0h25m-7-7 7 7-7 7" fill="none" stroke="#1e54b6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(525 114)" d="M1 0h25m-7-7 7 7-7 7" fill="none" stroke="#1e54b6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(788 114)" d="M1 0h25m-7-7 7 7-7 7" fill="none" stroke="#1e54b6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metrics leave the worker. No commands flow back. -->
+  <path d="M408 164v23q0 12-12 12H256q-12 0-12 12v48" stroke="#00685f" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round" fill="none"/>
+  <path d="m237 253 7 8 7-8" fill="none" stroke="#00685f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="427" y="181" width="226" height="36" rx="18" fill="#e0f3ee" stroke="#badbd6"/>
+  <text x="540" y="205" text-anchor="middle" font-size="18" fill="#00685f" font-weight="700">Aggregate metrics only</text>
+  <!-- Read-only observation and model bypass -->
+  <rect x="32" y="228" width="7" height="18" rx="3" fill="#00685f"/>
+  <text x="50" y="244" font-size="18" font-weight="700" letter-spacing="1.1" fill="#00685f">INCIDENT TRIAGE</text>
+  <text x="1048" y="244" text-anchor="end" font-size="18" fill="#405873">Read-only  ·  All decisions require review</text>
+  <g transform="translate(32 266)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#a6d7cf" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#00685f" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13h4l4-10 4 18 4-11 2 3h2"/></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">Prometheus</text>
+    <text x="16" y="76" font-size="18" fill="#405873">3 scrapes per window</text>
+  </g>
+  <g transform="translate(295 266)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#a6d7cf" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#00685f" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 6v5c0 5 3.6 9 9 11 5.4-2 9-6 9-11V6z"/><path d="m8 12 3 3 5-6"/></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">Signal checks</text>
+    <text x="16" y="76" font-size="18" fill="#405873">Fresh and isolated?</text>
+  </g>
+  <g transform="translate(558 266)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#a6d7cf" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#00685f" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12 18 4M5 12l13 8M18 4v16"/><g fill="#fff"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="18" cy="20" r="3"/></g></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">Spring AI</text>
+    <text x="16" y="76" font-size="18" fill="#405873">Qwen3 via Ollama</text>
+  </g>
+  <g transform="translate(821 266)">
+    <rect width="227" height="100" rx="13" fill="#ffffff" stroke="#a6d7cf" stroke-width="1.6"/>
+    <g transform="translate(16 20)" stroke="#00685f" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="7" r="4"/><path d="M2 21a8 8 0 0 1 12-6.9m1 3.9 2.5 2.5L23 14"/></g>
+    <text x="51" y="40" font-size="22" font-weight="700" fill="#102842">Human review</text>
+    <text x="16" y="76" font-size="18" fill="#405873">Operator decides</text>
+  </g>
+  <path transform="translate(262 316)" d="M1 0h25m-7-7 7 7-7 7" fill="none" stroke="#00685f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(525 316)" d="M1 0h25m-7-7 7 7-7 7" fill="none" stroke="#00685f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(788 316)" d="M1 0h25m-7-7 7 7-7 7" fill="none" stroke="#00685f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M408 366v32q0 13 13 13h500q13 0 13-13v-26m-7 7 7-7 7 7" fill="none" stroke="#00685f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="489" y="392" width="364" height="38" fill="#f0faf7"/>
+  <text x="671" y="417" text-anchor="middle" font-size="18" font-weight="700" fill="#00685f">Ambiguous signals bypass the model</text>
+</svg>
