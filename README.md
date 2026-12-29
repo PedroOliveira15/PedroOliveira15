@@ -9,9 +9,9 @@ I build telecom services and REST APIs in **Java and Kotlin** with **Spring Boot
 
 ## Which Kafka consumer is safe to restore?
 
-In my local [Kafka lab](https://github.com/PedroOliveira15/ecs-kafka-enrichment-lab), the original consumer rejected a new timestamp field. Disabling the field at the producer still left records in Kafka that contained it. I chose a rollback version that could read both formats.
+In my first local [Kafka rollback test](https://github.com/PedroOliveira15/ecs-kafka-enrichment-lab), **all 480 readings produced one database effect each**. I stalled one of two workers under continuous traffic. The 37 readings that took more than five seconds all came from that worker’s partitions.
 
-I paused one of two workers under continuous traffic. In the first fault-injection run, **37 of 480 readings took over five seconds**, all on the stalled worker’s partitions. After rollback, I verified one database effect per ID and traced reading `roll-0171` from Kafka offset 45 to its SQL receipt.
+The original consumer rejected a new timestamp field. Even after I disabled the field at the producer, some records in Kafka still contained it. I rolled back to a consumer that could read both formats and traced `roll-0171` from partition 2, offset 45, to its PostgreSQL receipt.
 
 [Follow that event](https://github.com/PedroOliveira15/ecs-kafka-enrichment-lab/blob/main/docs/rollout/README.md#follow-one-retained-reading) · [Read the design decision](https://github.com/PedroOliveira15/ecs-kafka-enrichment-lab/blob/main/docs/adr/0004-compatible-rollout.md) · [See why I rejected a later run](https://github.com/PedroOliveira15/ecs-kafka-enrichment-lab/blob/main/docs/rollout/README.md#how-we-ruled-out-a-pre-existing-delay) · [Reproduce locally](https://github.com/PedroOliveira15/ecs-kafka-enrichment-lab/blob/main/docs/rollout/README.md#reproduce-the-study)
 
